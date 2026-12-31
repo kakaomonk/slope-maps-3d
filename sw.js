@@ -1,8 +1,8 @@
 // Offline support. Raise VERSION whenever a file listed in SHELL or anything in data/ changes (see CLAUDE.md).
-const VERSION = 1;
+const VERSION = 2;
 const PREFIX = "slope-maps-3d-", CACHE = PREFIX + "v" + VERSION, LIVE = PREFIX + "status";   // LIVE outlives versions
 const SLOW = 4000;             // ms to wait on a weak signal before using the saved copy
-const FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap";
+const FONTS = "https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap";
 const SHELL = ["./", "app.js", "match.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js", "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"];
 const STATUS = ["status.json", "moonstone.json"];

@@ -11,7 +11,7 @@ const TXT = {
 };
 let lang = store.get("lang") === "en" ? "en" : "ko", T = TXT[lang];
 let index = [], snap = {}, cur = null, status = null, tab = "runs", finding = false, onlyOpen = false, names = true, ex = 1.5, sel = null, ride = null, fly = null, items = [], busy = 0;
-const COL = ["#7a6a58", "#17963f", "#1660d8", "#14171c", "#c2187a", "#14171c"];
+const COL = ["#7d6b63", "#1f8a5b", "#2f6fd0", "#2d2944", "#c23a7c", "#2d2944"];
 const packs = {}, getJSON = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw Error(r.status); return r.json() });
 
 /* ---------- terrain ---------- */
@@ -59,9 +59,9 @@ const stage = $("stage"), scene = new THREE.Scene(), cam = new THREE.Perspective
 let gl; try { gl = new THREE.WebGLRenderer({ antialias: true, alpha: true }) } catch { $("load-t").textContent = "WebGL을 켜야 3D가 보입니다 / WebGL is needed for 3D" }
 if (gl) {
 gl.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.prepend(gl.domElement);
-scene.fog = new THREE.Fog(0xb9dcf4, 1500, 4200);
-scene.add(new THREE.HemisphereLight(0xffffff, 0xc4daf0, .78));
-const sun = new THREE.DirectionalLight(0xfff1dc, .42); sun.position.set(500, 700, 900); scene.add(sun);
+scene.fog = new THREE.Fog(0xf9d6d6, 1500, 4200);
+scene.add(new THREE.HemisphereLight(0xfffafa, 0xcfcdf0, .8));
+const sun = new THREE.DirectionalLight(0xffe3cc, .42); sun.position.set(500, 700, 900); scene.add(sun);
 const ctl = new THREE.OrbitControls(cam, gl.domElement); ctl.enableDamping = !calm; ctl.maxPolarAngle = 1.48;
 
 const cv = document.createElement("canvas"), g = cv.getContext("2d"); let tex = null, S = 1;
@@ -85,25 +85,25 @@ function setTrees(){
 const growth = (h, tl, lo) => Math.min(.93, Math.max(0, (tl - h) / 160)) * (h < lo ? .3 : 1);
 
 function paint(){
-  g.fillStyle = "#f7fafd"; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = "rgba(96,128,160,.28)";
+  g.fillStyle = "#f8f5fb"; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = "rgba(140,128,184,.27)";
   for (const t of trees) { const r = t[2] * .42; g.beginPath(); g.ellipse(cx(t[0] - r * .8), cz(t[1] - r), r * S, r * 1.2 * S, -.6, 0, 7); g.fill() }
-  const dc = cur.decor; if (dc) { dc.roads.forEach((r, i) => line(abs(r), i ? 8 : 22, "#8d969f")); dc.lots.forEach(s => { path(abs(s), 1); g.fillStyle = "#c4ccd3"; g.fill() }); dc.ponds.forEach(s => { path(abs(s), 1); g.fillStyle = "#8fc3e6"; g.fill() }) }
+  const dc = cur.decor; if (dc) { dc.roads.forEach((r, i) => line(abs(r), i ? 8 : 22, "#a5a0b5")); dc.lots.forEach(s => { path(abs(s), 1); g.fillStyle = "#d5d0de"; g.fill() }); dc.ponds.forEach(s => { path(abs(s), 1); g.fillStyle = "#a5d4ee"; g.fill() }) }
   g.lineCap = "round"; g.lineJoin = "round"; const k = Math.min(K, 2.3), rs = items.filter(o => o.kind === "runs" && shown(o));
   rs.forEach(o => each(o, 27 * Math.min(K, 1.7), "#ffffff"));
   if (!ride) {
-    if (status) { g.lineCap = "butt"; rs.filter(o => o.st === 0).forEach(o => each(o, 8 * k, "#8b96a1", [14 * k, 10 * k])); g.lineCap = "round"; g.globalAlpha = .5; rs.filter(o => o.st === null).forEach(o => each(o, 5 * k, COL[o.d])); g.globalAlpha = 1 }
+    if (status) { g.lineCap = "butt"; rs.filter(o => o.st === 0).forEach(o => each(o, 8 * k, "#a39eb5", [14 * k, 10 * k])); g.lineCap = "round"; g.globalAlpha = .5; rs.filter(o => o.st === null).forEach(o => each(o, 5 * k, COL[o.d])); g.globalAlpha = 1 }
     rs.filter(o => !status || isOpen(o)).sort((a, b) => a.d - b.d).forEach(o => each(o, (o.d === 4 ? 8 : 13) * k, COL[o.d]));
-    if (sel?.kind === "runs") { each(sel, 26 * k, "#ffd000"); each(sel, 15 * k, sel.st === 0 ? "#6d7884" : COL[sel.d]) }
+    if (sel?.kind === "runs") { each(sel, 26 * k, "#ffc93c"); each(sel, 15 * k, sel.st === 0 ? "#8d88a0" : COL[sel.d]) }
   }
   tex.needsUpdate = true;
 }
 
 let world = null, ground = null, forest = [], movers = [], extra = null;
 const drop = o => { scene.remove(o); o.traverse(m => { m.geometry?.dispose(); [m.material].flat().forEach(x => { x?.map && x.map !== tex && x.map.dispose(); x?.dispose() }) }) };
-const M = new THREE.Object3D(), col = new THREE.Color(), PAL = ["#1f4a3d", "#2b5a48", "#17392f", "#3f6b58", "#6f7f7a"];
+const M = new THREE.Object3D(), col = new THREE.Color(), PAL = ["#4b8078", "#5f9486", "#3f7070", "#76a896", "#93b3ae"];
 function plant(list, into){
   const cone = (r, lo, hi, snow) => { const c = new THREE.ConeGeometry(r, hi - lo, 6); c.translate(0, (hi + lo) / 2, 0); const m = new THREE.InstancedMesh(c, new THREE.MeshLambertMaterial({ flatShading: true }), Math.max(1, list.length)); m.count = list.length; m.frustumCulled = false;
-    list.forEach((t, i) => { M.position.set(t[0], Y(t[0], t[1]) - .5, t[1]); M.rotation.set(0, t[3] * 6, 0); M.scale.setScalar(t[2]); M.updateMatrix(); m.setMatrixAt(i, M.matrix); m.setColorAt(i, col.set(snow ? (t[3] > .45 ? "#e9f2f8" : "#5d8574") : PAL[t[3] * 5 | 0])) }); into.add(m); return m };
+    list.forEach((t, i) => { M.position.set(t[0], Y(t[0], t[1]) - .5, t[1]); M.rotation.set(0, t[3] * 6, 0); M.scale.setScalar(t[2]); M.updateMatrix(); m.setMatrixAt(i, M.matrix); m.setColorAt(i, col.set(snow ? (t[3] > .45 ? "#fdf6f8" : "#8dbaa9") : PAL[t[3] * 5 | 0])) }); into.add(m); return m };
   return [cone(.32, 0, .72, 0), cone(.21, .42, 1.02, 1)];
 }
 function build(){
@@ -112,21 +112,21 @@ function build(){
   ground = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: tex })); world.add(ground);
   const v = [], base = -SP * .022, n = 120, edge = (x0, z0, x1, z1) => { for (let i = 0; i < n; i++) { const a = i / n, b = (i + 1) / n, ax = x0 + (x1 - x0) * a, az = z0 + (z1 - z0) * a, bx = x0 + (x1 - x0) * b, bz = z0 + (z1 - z0) * b, ay = Y(ax, az), by = Y(bx, bz); v.push(ax, ay, az, ax, base, az, bx, by, bz, bx, by, bz, ax, base, az, bx, base, bz) } };
   edge(-W/2, D/2, W/2, D/2); edge(W/2, D/2, W/2, -D/2); edge(W/2, -D/2, -W/2, -D/2); edge(-W/2, -D/2, -W/2, D/2);
-  const sk = new THREE.BufferGeometry(); sk.setAttribute("position", new THREE.Float32BufferAttribute(v, 3)); sk.computeVertexNormals(); world.add(new THREE.Mesh(sk, new THREE.MeshLambertMaterial({ color: 0x6b7f96, side: 2 })));
+  const sk = new THREE.BufferGeometry(); sk.setAttribute("position", new THREE.Float32BufferAttribute(v, 3)); sk.computeVertexNormals(); world.add(new THREE.Mesh(sk, new THREE.MeshLambertMaterial({ color: 0xa9a3cf, side: 2 })));
   forest = plant(trees, world);
-  cur.decor?.lodges.forEach(s => { const p = abs(s), e = new THREE.ExtrudeGeometry(new THREE.Shape(p.map(q => new THREE.Vector2(q[0], -q[1]))), { depth: 10, bevelEnabled: false }); e.rotateX(-Math.PI / 2); const m = new THREE.Mesh(e, [new THREE.MeshLambertMaterial({ color: 0xffffff }), new THREE.MeshLambertMaterial({ color: 0x8a5a3a })]); m.position.y = Y(...p[0]); world.add(m) });
+  cur.decor?.lodges.forEach(s => { const p = abs(s), e = new THREE.ExtrudeGeometry(new THREE.Shape(p.map(q => new THREE.Vector2(q[0], -q[1]))), { depth: 10, bevelEnabled: false }); e.rotateX(-Math.PI / 2); const m = new THREE.Mesh(e, [new THREE.MeshLambertMaterial({ color: 0xffffff }), new THREE.MeshLambertMaterial({ color: 0xe58f7b })]); m.position.y = Y(...p[0]); world.add(m) });
 
   const bars = [], up = new THREE.Vector3(0, 1, 0), bar = (a, b, r, c) => { const d = b.clone().sub(a), l = d.length(); if (l < .01) return; M.position.copy(a).addScaledVector(d, .5); M.quaternion.setFromUnitVectors(up, d.normalize()); M.scale.set(r, l, r); M.updateMatrix(); bars.push([M.matrix.clone(), c]) }, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
   items.filter(o => o.kind === "lifts").forEach(o => {
     const air = "cg".includes(o.type), hi = ({ c: 13, g: 17, d: 6 })[o.type] || 1.4, n = Math.max(3, Math.min(60, Math.round(o.L / (air || o.type === "d" ? 75 : 15)))), pt = resample(o.p, n), off = air ? 4.5 * Math.min(K, 1.8) : 0, th = Math.min(K, 2.4);
     o.rope = pt.map(([x, z], i) => V3(x, Y(x, z) + (air && (i === 0 || i === n) ? 7 : hi), z)); o.air = air; if (!shown(o)) return;
-    const c = o === sel ? "#ffd000" : isOpen(o) ? "#e8391a" : o.st === 3 || o.st === 4 ? "#ffa800" : o.st === 0 ? "#6d7884" : "#3b4f6b", steel = o.st === 0 ? "#808b96" : "#33404d";
+    const c = o === sel ? "#ffc93c" : isOpen(o) ? "#d23c2b" : o.st === 3 || o.st === 4 ? "#f0a63a" : o.st === 0 ? "#8d88a0" : "#4d4a70", steel = o.st === 0 ? "#a39eb5" : "#4a4664";
     const dir = pt.map((q, i) => { const a = pt[Math.max(0, i - 1)], b = pt[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l] }), side = (i, s) => V3(o.rope[i].x + dir[i][1] * off * s, o.rope[i].y, o.rope[i].z - dir[i][0] * off * s);
     for (let i = 0; i <= n; i++) if ((air || o.type === "d") && i && i < n) { const r = o.rope[i]; bar(V3(r.x, r.y - hi - 1, r.z), r, .8 * th, steel); if (air) bar(side(i, 1.2), side(i, -1.2), .6 * th, steel) }
     for (let i = 0; i < n; i++) for (const s of off ? [1, -1] : [1]) bar(side(i, s), side(i + 1, s), (hi > 2 ? .75 : 1.7) * th, c);
     if (!air) return; const f = Math.min(1.9, Math.max(1, K * .6));
     for (const i of [0, n]) { const b = new THREE.Mesh(new THREE.BoxGeometry(14 * f, 8 * f, 24 * f), new THREE.MeshLambertMaterial({ color: c })); b.position.copy(o.rope[i]); b.position.y -= 2; b.rotation.y = Math.atan2(dir[i][0], dir[i][1]); world.add(b) }
-    const N = Math.max(4, Math.min(130, Math.round(o.L / (28 * f * (o.type === "g" ? 2.2 : 1))) * 2)), big = o.type === "g" ? 4 : 1.2 + (o.seats || 4) * .55, ch = new THREE.InstancedMesh(new THREE.BoxGeometry(big * f, (o.type === "g" ? 4 : 2.6) * f, (o.type === "g" ? 3.4 : 2) * f), new THREE.MeshLambertMaterial({ color: o.st === 0 ? 0x808b96 : 0x14171c }), N); ch.frustumCulled = false; world.add(ch);
+    const N = Math.max(4, Math.min(130, Math.round(o.L / (28 * f * (o.type === "g" ? 2.2 : 1))) * 2)), big = o.type === "g" ? 4 : 1.2 + (o.seats || 4) * .55, ch = new THREE.InstancedMesh(new THREE.BoxGeometry(big * f, (o.type === "g" ? 4 : 2.6) * f, (o.type === "g" ? 3.4 : 2) * f), new THREE.MeshLambertMaterial({ color: o.st === 0 ? 0xa39eb5 : 0x2d2944 }), N); ch.frustumCulled = false; world.add(ch);
     movers.push({ ch, N, rope: o.rope, n, off, dir, on: isOpen(o), v: 5 / o.L });
   });
   if (bars.length) { const m = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 5), new THREE.MeshLambertMaterial(), bars.length); m.frustumCulled = false; bars.forEach((b, i) => { m.setMatrixAt(i, b[0]); m.setColorAt(i, col.set(b[1])) }); world.add(m) }
@@ -210,7 +210,7 @@ $("b-me").onclick = () => {
 /* ---------- panel ---------- */
 const num = n => Math.round(n).toLocaleString();
 const title = o => o.name || (o.kind === "lifts" ? T.type[o.type] : T.d[o.d]);
-const color = o => o.kind === "lifts" ? isOpen(o) ? "#e8391a" : o.st === 3 || o.st === 4 ? "#e09000" : o.st === 0 ? "#9aa5b0" : "#3b4f6b" : o.st === 0 ? "#9aa5b0" : COL[o.d];
+const color = o => o.kind === "lifts" ? isOpen(o) ? "#d23c2b" : o.st === 3 || o.st === 4 ? "#e09000" : o.st === 0 ? "#aaa5ba" : "#4d4a70" : o.st === 0 ? "#aaa5ba" : COL[o.d];
 const icon = o => { const c = color(o); const s = o.kind === "lifts" ? `<path d="M2 14 16 4M9 9v5M5 14h8" stroke="${c}" stroke-width="2.4" fill="none"/>` : o.d === 1 ? `<circle cx="9" cy="9" r="7" fill="${c}"/>` : o.d === 2 ? `<path d="M2.5 2.5h13v13h-13z" fill="${c}"/>` : o.d === 3 ? `<path d="M9 0l8 9-8 9-8-9z" fill="${c}"/>` : o.d === 5 ? `<path d="M4.5 3l4.5 6-4.5 6L0 9zM13.500 3l4.500 6-4.500 6L9 9z" fill="${c}"/>` : o.d === 4 ? `<path d="M1 14Q9 14 14 4h3v11H1z" fill="${c}"/>` : `<path d="M3 9h12" stroke="${c}" stroke-width="4"/>`; return `<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">${s}</svg>` };
 const word = o => o.st === null ? T.sn : T[(o.kind === "lifts" ? "l" : "s") + o.st] || T.s0;
 const cls = o => o.st === 0 ? "shut" : o.st === null ? "none" : o.st > 2 ? "wait" : "";
@@ -222,14 +222,17 @@ function listResorts(q){
   if (me.fix) return `<h3>${T.near}</h3>` + [...L].sort((a, b) => km(me.fix.ll, a.ll) - km(me.fix.ll, b.ll)).map(row).join("");
   let last = ""; return L.map(r => { const h = r.r !== last ? `<h3>${esc(r.r)}</h3>` : ""; last = r.r; return h + row(r) }).join("");
 }
+const TINTS = ["sky", "blush", "mint", "lilac"], tint = s => `var(--${TINTS[[...s].reduce((n, c) => n + c.charCodeAt(0), 0) % 4]})`;   // one pastel per state or province
 function panel(){
   T = TXT[lang]; document.documentElement.lang = lang; $("lang").textContent = lang === "ko" ? "English" : "한국어"; const nm = cur ? cur.n : T.title;
+  $("panel").style.setProperty("--tint", cur ? tint(cur.r) : "");
   $("name").textContent = nm; $("r-name").textContent = nm; $("b-resort").setAttribute("aria-expanded", finding); $("panel").classList.toggle("find", finding);
   $("tabs").hidden = $("sum").hidden = finding; $("q").placeholder = finding ? T.findm : tab === "runs" ? T.findr : T.findl;
   $("tabs").innerHTML = ["runs", "lifts"].map(k => `<button role="tab" data-k="${k}" aria-selected="${k === tab}">${T[k]}</button>`).join("");
   const all = items.filter(o => o.kind === tab && (o.name || tab === "lifts")), known = all.filter(o => o.st !== null), q = $("q").value.trim();
   // Totals come from the resort's own list, which can hold more names than the map does.
-  $("sum").innerHTML = status ? T.of(...(status.tot?.[tab] || [status[tab].filter(x => x[1] === 1).length, status[tab].length])) + (status.base ? ` &nbsp; ${T.base} ${esc(status.base)}` : "") : T.total(all.length) + T.none;
+  const tot = status && (status.tot?.[tab] || [status[tab].filter(x => x[1] === 1).length, status[tab].length]);
+  $("sum").innerHTML = status ? T.of(...tot) + (status.base ? ` &nbsp; ${T.base} ${esc(status.base)}` : "") + `<i><u style="width:${tot[1] ? tot[0] / tot[1] * 100 : 0}%"></u></i>` : T.total(all.length) + T.none;
   if (finding) $("list").innerHTML = listResorts(q) || `<p>${T.nohit}</p>`;
   else { const ord = { 1: 0, 2: 0, 3: 1, 4: 1, 0: 2 }, L = all.filter(o => (!q || fold(title(o)).includes(fold(q))) && (!onlyOpen || !status || isOpen(o))).sort((a, b) => (ord[a.st] ?? 3) - (ord[b.st] ?? 3) || (a.d || 0) - (b.d || 0) || title(a).localeCompare(title(b), undefined, { numeric: true }));
     $("list").innerHTML = L.map(o => `<button data-id="${o.id}" class="${cls(o)}${o === sel ? " on" : ""}">${icon(o)}<span>${esc(title(o))}</span>${status ? `<em>${word(o)}</em>` : `<em style="color:var(--mute)">${num(o.len)} m</em>`}</button>`).join("") || `<p>${T.nohit}</p>` }
@@ -242,11 +245,11 @@ function panel(){
 }
 function card(){
   const c = $("card"), o = finding ? null : sel; $("panel").classList.toggle("sel", !!o); if (!o) { c.style.display = "none"; return } c.style.display = "block"; const lift = o.kind === "lifts";
-  c.innerHTML = `<button class="x" id="c-x" aria-label="Close">×</button><h2>${esc(title(o))}</h2><div class="st" style="color:${isOpen(o) ? "var(--go)" : o.st > 2 ? "#8a5a00" : "#5c6874"}">${word(o)} · ${lift ? (o.seats ? T.seats(o.seats) + " " : "") + T.type[o.type] : T.d[o.d]}</div><dl><div><dt>${T.len}</dt><dd>${num(o.len)} m</dd></div><div><dt>${T.drop}</dt><dd>${num(o.drop)} m</dd></div><div><dt>${T.avg}</dt><dd>${num(o.avg)}%</dd></div><div><dt>${T.max}</dt><dd>${num(o.max)}%</dd></div></dl><svg id="prof"></svg><button class="go" id="c-go">${lift ? T.lift : T.ride}</button>`;
+  c.innerHTML = `<button class="x" id="c-x" aria-label="Close">×</button><h2>${esc(title(o))}</h2><div class="st" style="color:${isOpen(o) ? "var(--go)" : o.st > 2 ? "#6b4700" : "#5d5873"}">${word(o)} · ${lift ? (o.seats ? T.seats(o.seats) + " " : "") + T.type[o.type] : T.d[o.d]}</div><dl><div><dt>${T.len}</dt><dd>${num(o.len)} m</dd></div><div><dt>${T.drop}</dt><dd>${num(o.drop)} m</dd></div><div><dt>${T.avg}</dt><dd>${num(o.avg)}%</dd></div><div><dt>${T.max}</dt><dd>${num(o.max)}%</dd></div></dl><svg id="prof"></svg><button class="go" id="c-go">${lift ? T.lift : T.ride}</button>`;
   $("c-x").onclick = () => pick(null); $("c-go").onclick = () => startRide(o);
   const s = $("prof"), w = s.clientWidth, h = s.clientHeight, lo = Math.min(...o.e), hi = Math.max(...o.e), pad = 60, k = Math.min((h - 26) / (hi - lo || 1), (w - pad * 2) / o.len * 1.6), X = d => pad + d / o.len * (w - pad * 2), Z = e => h - 6 - (e - lo) * k;
   const l = o.e.map((e, i) => `${X(o.s[i]).toFixed(1)},${Z(e).toFixed(1)}`).join(" "), n = o.e.length - 1;
-  s.innerHTML = `<polygon points="${pad},${h} ${l} ${w - pad},${h}" fill="#fff"/><polyline points="${l}" fill="none" stroke="${color(o)}" stroke-width="3"/><text x="${pad - 6}" y="${Math.min(h - 3, Z(o.e[0]) + 5)}" text-anchor="end" font-size="13" fill="#51606f">${num(o.e[0])} m</text><text x="${w - pad + 6}" y="${Math.min(h - 3, Z(o.e[n]) + 5)}" font-size="13" fill="#51606f">${num(o.e[n])} m</text>`;
+  s.innerHTML = `<polygon points="${pad},${h} ${l} ${w - pad},${h}" fill="#fff"/><polyline points="${l}" fill="none" stroke="${color(o)}" stroke-width="3"/><text x="${pad - 6}" y="${Math.min(h - 3, Z(o.e[0]) + 5)}" text-anchor="end" font-size="13" fill="#5d5873">${num(o.e[0])} m</text><text x="${w - pad + 6}" y="${Math.min(h - 3, Z(o.e[n]) + 5)}" font-size="13" fill="#5d5873">${num(o.e[n])} m</text>`;
 }
 function pick(o){ const was = sel; sel = o; if (o) { tab = o.kind; finding = false } paint(); if (was?.kind === "lifts" || o?.kind === "lifts") build(); panel(); styleTags(); if (o) focus(o); $("list").querySelector(".on")?.scrollIntoView({ block: "nearest" }) }
 

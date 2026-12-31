@@ -43,3 +43,10 @@ https://kakaomonk.github.io/slope-maps-3d/ (GitHub Pages, `main` branch, root).
 - On `localhost` and `127.0.0.1` the network always comes first, so edits show up at once.
   To test exactly what visitors get, open http://app.localhost:8000/ instead.
 - Test offline by stopping the server and opening a resort you have not opened before.
+
+## Design
+
+- The look is alpenglow: a pastel sky, lilac shadows and one flat pastel per state or
+  province (`tint()` in `app.js`). Colours are CSS variables at the top of `index.html`.
+- Bagel Fat One (`--fat`) is for names and big numbers only. All other text is IBM Plex Sans KR.
+- Run colours show difficulty (`COL` in `app.js`): green, blue, black. Don't restyle them away.
