@@ -41,6 +41,11 @@ It runs hourly from about 7 am to 10 pm Toronto time, November to April. From 4 
 
 `updater/UpdateMoonstone.java` does the same job in Java 17+. The Action uses the Python one.
 
+## Offline / 오프라인
+
+- After the first visit every map is saved on the device, so any resort opens without internet. Wait for the "All maps are saved" note before you leave. On iPhone, add the site to the Home Screen and open it there once while online.
+- 한 번 접속하면 모든 지도가 기기에 저장되어 인터넷 없이도 열립니다. 떠나기 전에 "모든 지도를 저장했습니다" 안내를 확인하세요. 아이폰은 홈 화면에 추가한 뒤 온라인 상태에서 그 앱을 한 번 열어 주세요.
+
 ## Privacy / 개인정보
 
 Your position is used only in your browser. The page does not store or send it.

@@ -6,8 +6,8 @@ const framed = (() => { try { return self !== top } catch { return true } })(); 
 const FEED = "https://raw.githubusercontent.com/jacobschulman/ski-run-scraper/main/data/";
 
 const TXT = {
-  ko: { title:"북미 3D 슬로프맵", runs:"슬로프", lifts:"리프트", s1:"오픈", s2:"일부 오픈", s0:"닫힘", l1:"운행", l2:"일부 운행", l0:"멈춤", l3:"오늘 예정", l4:"대기", sn:"현황 없음", home:"전체 보기", only:"열린 곳만", names:"이름표", ex:"높이", len:"길이", drop:"표고차", avg:"평균 경사", max:"최대 경사", ride:"이 슬로프 내려가 보기", lift:"이 리프트 타고 올라가기", stop:"그만", seats:n=>n+"인승", type:{ c:"체어리프트", g:"곤돌라", f:"푸니쿨라", m:"무빙워크", d:"표면 리프트" }, of:(a,b)=>`<b>${a}</b>/ ${b} 열림`, total:n=>`<b>${n}</b>개`, base:"적설", asof:"현황 기준", old:"오래된 현황입니다. 공식 페이지를 확인하세요", none:"오픈 현황 없음, 지도만 표시", load:"산을 만드는 중…", fail:"지도를 불러오지 못했습니다. 다시 시도해 주세요", d:["난이도 없음","초급","중급","상급","파크","최상급"], ground:"지면 고도", findr:"슬로프 이름 검색", findl:"리프트 이름 검색", findm:"리조트나 주 이름 검색", nohit:"찾는 이름이 없습니다", live:"현황 있음", rl:(r,l)=>`슬로프 ${r} · 리프트 ${l}`, near:"가까운 순", src:"현황", geo:"지도 © OpenStreetMap 기여자(ODbL), OpenSkiMap·OpenSkiStats 가공.", terr:"지형은 슬로프와 리프트 고도로 추정했고, 나무와 슬로프 폭은 근사치", me:"내 위치", wait:"위치 찾는 중…", deny:"위치 권한이 꺼져 있습니다. 브라우저 설정에서 이 사이트의 위치를 허용하세요", nofix:"위치를 찾지 못했습니다. 하늘이 트인 곳에서 다시 시도하세요", https:"위치는 HTTPS 주소에서만 쓸 수 있습니다", far:k=>`여기까지 직선 ${k} km`, off:"슬로프 밖", or:" 또는 ", elev:"고도", acc:"오차", nl:(n,d)=>`가까운 운행 리프트: ${n} 탑승장 ${d} m` },
-  en: { title:"North America 3D slope maps", runs:"Runs", lifts:"Lifts", s1:"Open", s2:"Partly open", s0:"Closed", l1:"Running", l2:"Partly running", l0:"Stopped", l3:"Later today", l4:"On hold", sn:"No status", home:"Whole hill", only:"Open only", names:"Names", ex:"Height", len:"Length", drop:"Drop", avg:"Avg grade", max:"Max grade", ride:"Ride down this run", lift:"Ride up this lift", stop:"Stop", seats:n=>n+"-seat", type:{ c:"Chairlift", g:"Gondola", f:"Funicular", m:"Carpet", d:"Surface lift" }, of:(a,b)=>`<b>${a}</b>of ${b} open`, total:n=>`<b>${n}</b>`, base:"Base", asof:"Status as of", old:"This status is old. Check the resort page", none:"No status report, map only", load:"Building the mountain…", fail:"Could not load the map. Please try again", d:["Unrated","Easy","More difficult","Most difficult","Park","Expert only"], ground:"Elevation", findr:"Search runs", findl:"Search lifts", findm:"Search resorts, states, provinces", nohit:"Nothing by that name", live:"Has status", rl:(r,l)=>`${r} runs · ${l} lifts`, near:"Nearest first", src:"Status", geo:"Map © OpenStreetMap contributors (ODbL), via OpenSkiMap and OpenSkiStats.", terr:"Terrain is estimated from run and lift elevations. Trees and run widths are approximate", me:"My location", wait:"Finding you…", deny:"Location is blocked. Allow it for this site in your browser settings", nofix:"No location fix. Try again under open sky", https:"Location only works on an HTTPS address", far:k=>`${k} km from you in a straight line`, off:"Off the runs", or:" or ", elev:"Elevation", acc:"accuracy", nl:(n,d)=>`Nearest running lift: ${n}, ${d} m to boarding` }
+  ko: { title:"북미 3D 슬로프맵", runs:"슬로프", lifts:"리프트", s1:"오픈", s2:"일부 오픈", s0:"닫힘", l1:"운행", l2:"일부 운행", l0:"멈춤", l3:"오늘 예정", l4:"대기", sn:"현황 없음", home:"전체 보기", only:"열린 곳만", names:"이름표", ex:"높이", len:"길이", drop:"표고차", avg:"평균 경사", max:"최대 경사", ride:"이 슬로프 내려가 보기", lift:"이 리프트 타고 올라가기", stop:"그만", seats:n=>n+"인승", type:{ c:"체어리프트", g:"곤돌라", f:"푸니쿨라", m:"무빙워크", d:"표면 리프트" }, of:(a,b)=>`<b>${a}</b>/ ${b} 열림`, total:n=>`<b>${n}</b>개`, base:"적설", asof:"현황 기준", old:"오래된 현황입니다. 공식 페이지를 확인하세요", none:"오픈 현황 없음, 지도만 표시", load:"산을 만드는 중…", fail:"지도를 불러오지 못했습니다. 다시 시도해 주세요", d:["난이도 없음","초급","중급","상급","파크","최상급"], ground:"지면 고도", findr:"슬로프 이름 검색", findl:"리프트 이름 검색", findm:"리조트나 주 이름 검색", nohit:"찾는 이름이 없습니다", live:"현황 있음", rl:(r,l)=>`슬로프 ${r} · 리프트 ${l}`, near:"가까운 순", src:"현황", geo:"지도 © OpenStreetMap 기여자(ODbL), OpenSkiMap·OpenSkiStats 가공.", terr:"지형은 슬로프와 리프트 고도로 추정했고, 나무와 슬로프 폭은 근사치", me:"내 위치", wait:"위치 찾는 중…", deny:"위치 권한이 꺼져 있습니다. 브라우저 설정에서 이 사이트의 위치를 허용하세요", nofix:"위치를 찾지 못했습니다. 하늘이 트인 곳에서 다시 시도하세요", https:"위치는 HTTPS 주소에서만 쓸 수 있습니다", far:k=>`여기까지 직선 ${k} km`, off:"슬로프 밖", or:" 또는 ", elev:"고도", acc:"오차", nl:(n,d)=>`가까운 운행 리프트: ${n} 탑승장 ${d} m`, offline:"오프라인", saved:"모든 지도를 저장했습니다. 인터넷 없이도 열립니다" },
+  en: { title:"North America 3D slope maps", runs:"Runs", lifts:"Lifts", s1:"Open", s2:"Partly open", s0:"Closed", l1:"Running", l2:"Partly running", l0:"Stopped", l3:"Later today", l4:"On hold", sn:"No status", home:"Whole hill", only:"Open only", names:"Names", ex:"Height", len:"Length", drop:"Drop", avg:"Avg grade", max:"Max grade", ride:"Ride down this run", lift:"Ride up this lift", stop:"Stop", seats:n=>n+"-seat", type:{ c:"Chairlift", g:"Gondola", f:"Funicular", m:"Carpet", d:"Surface lift" }, of:(a,b)=>`<b>${a}</b>of ${b} open`, total:n=>`<b>${n}</b>`, base:"Base", asof:"Status as of", old:"This status is old. Check the resort page", none:"No status report, map only", load:"Building the mountain…", fail:"Could not load the map. Please try again", d:["Unrated","Easy","More difficult","Most difficult","Park","Expert only"], ground:"Elevation", findr:"Search runs", findl:"Search lifts", findm:"Search resorts, states, provinces", nohit:"Nothing by that name", live:"Has status", rl:(r,l)=>`${r} runs · ${l} lifts`, near:"Nearest first", src:"Status", geo:"Map © OpenStreetMap contributors (ODbL), via OpenSkiMap and OpenSkiStats.", terr:"Terrain is estimated from run and lift elevations. Trees and run widths are approximate", me:"My location", wait:"Finding you…", deny:"Location is blocked. Allow it for this site in your browser settings", nofix:"No location fix. Try again under open sky", https:"Location only works on an HTTPS address", far:k=>`${k} km from you in a straight line`, off:"Off the runs", or:" or ", elev:"Elevation", acc:"accuracy", nl:(n,d)=>`Nearest running lift: ${n}, ${d} m to boarding`, offline:"Offline", saved:"All maps are saved and open without internet" }
 };
 let lang = store.get("lang") === "en" ? "en" : "ko", T = TXT[lang];
 let index = [], snap = {}, cur = null, status = null, tab = "runs", finding = false, onlyOpen = false, names = true, ex = 1.5, sel = null, ride = null, fly = null, items = [], busy = 0;
@@ -237,7 +237,7 @@ function panel(){
   $("b-home").textContent = T.home; $("b-open").textContent = T.only; $("b-open").hidden = !status; $("b-names").textContent = T.names; $("b-ex").textContent = T.ex + " " + ex + "×"; $("h-stop").textContent = T.stop;
   $("b-open").setAttribute("aria-pressed", onlyOpen); $("b-names").setAttribute("aria-pressed", names);
   if (status) { const d = new Date(status.t); $("stamp").textContent = `${T.asof} ${d.toLocaleString(lang === "ko" ? "ko-KR" : "en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` + (Date.now() - d > 18 * 36e5 ? ` · ${T.old}` : "") } else $("stamp").textContent = cur ? T.none : "";
-  $("foot").innerHTML = (status ? `${T.src}: ` + (status.src ? `<a href="${esc(status.src)}">${esc(new URL(status.src).host)}</a><br>` : `<a href="https://github.com/jacobschulman/ski-run-scraper">ski-run-scraper</a><br>`) : "") + `${T.geo} ${T.terr}`;
+  $("foot").innerHTML = (status ? `${T.src}: ` + (status.src ? `<a href="${esc(status.src)}">${esc(new URL(status.src).host)}</a><br>` : `<a href="https://github.com/jacobschulman/ski-run-scraper">ski-run-scraper</a><br>`) : "") + (saved ? `${T.saved}<br>` : "") + `${T.geo} ${T.terr}`; netText();
   card();
 }
 function card(){
@@ -260,7 +260,7 @@ async function load(id){
     setTerrain(); setItems(); applyStatus(); setTrees();
     S = Math.min(gl.capabilities.maxTextureSize, SP < 3000 ? 2048 : 3072) / SP; cv.width = Math.round(W * S); cv.height = Math.round(D * S); tex?.dispose(); tex = new THREE.CanvasTexture(cv); tex.anisotropy = gl.capabilities.getMaxAnisotropy();
     scene.fog.near = SP * 1.1; scene.fog.far = SP * 3.6; ctl.minDistance = 60; ctl.maxDistance = SP * 1.9; paint(); build(); setTags(); styleTags(); placeMe(); size(); panel(); home(true); $("list").scrollTop = 0;
-    store.set("resort", id); if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); $("load").hidden = true; live(job);
+    store.set("resort", id); if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); $("load").hidden = true; live(job); checkNet();
   } catch (e) { delete packs[r.f]; if (job === busy) $("load-t").textContent = T.fail; console.error(e) }
 }
 function refresh(){ applyStatus(); paint(); build(); styleTags(); const y = $("list").scrollTop; panel(); $("list").scrollTop = y }
@@ -269,12 +269,33 @@ async function live(job){          // newest report; keeps the bundled one when 
   const k = cur.feed; if (!k || framed) return;
   if (k === "moonstone") {      // written hourly into this repository; read there because such commits do not rebuild GitHub Pages
     const user = location.hostname.match(/^(.+)\.github\.io$/)?.[1]; if (!user) return; const repo = location.pathname.split("/")[1] || location.hostname;
-    try { const s = await getJSON(`https://raw.githubusercontent.com/${user}/${repo}/HEAD/moonstone.json`); if (job !== busy || Date.now() - Date.parse(s.t) > 4 * 864e5 || (status && Date.parse(s.t) <= Date.parse(status.t))) return; status = snap[k] = s; refresh() } catch {} return;
+    try { const s = await getJSON(`https://raw.githubusercontent.com/${user}/${repo}/HEAD/moonstone.json`); if (job !== busy || Date.now() - Date.parse(s.t) > 4 * 864e5 || (status && Date.parse(s.t) <= Date.parse(status.t))) return; status = s; keep(k, s); refresh() } catch {} return;
   }
   try { if (!liftFeed || Date.now() - liftAt > 3e5) { liftFeed = getJSON(FEED + "latest-lifts.json"); liftAt = Date.now() } const l = (await liftFeed)[k]; if (!l) return; const t = (l.lifts || []).map(x => x.lastUpdated).filter(Boolean).sort().pop(); if (!t || Date.now() - Date.parse(t) > 4 * 864e5) return;
     const day = n => new Date(Date.parse(l.date + "T12:00Z") - n * 864e5).toISOString().slice(0, 10); let tr; try { tr = await getJSON(`${FEED}${k}/terrain/${day(0)}.json`) } catch { tr = await getJSON(`${FEED}${k}/terrain/${day(1)}.json`) }
-    if (job !== busy) return; status = { t, runs: readTerrain(tr), lifts: readLifts(l) }; snap[k] = status; refresh();
+    if (job !== busy) return; status = { t, runs: readTerrain(tr), lifts: readLifts(l) }; keep(k, status); refresh();
   } catch (e) { liftFeed = null }
+}
+
+/* ---------- offline ---------- */
+// The last live report of each resort stays on this device, so it can be shown, with its time, without a connection.
+const keep = (k, s) => { snap[k] = s; store.set("status:" + k, JSON.stringify(s)) };
+function useKept(){ for (const k of new Set(index.map(r => r.feed).filter(Boolean))) try { const s = JSON.parse(store.get("status:" + k)); if (s && !(Date.parse(s.t) <= Date.parse(snap[k]?.t))) snap[k] = s } catch {} }
+let offline = false, saved = false, savedNote = false, retry = 0;
+function netText(){ $("net").hidden = !offline && !savedNote; $("net").textContent = offline ? T.offline : T.saved }
+function setOffline(v){ clearTimeout(retry); if (v) retry = setTimeout(checkNet, 15000); if (v === offline) return; offline = v; netText(); if (!v) { saveMaps(); if (cur) { liftAt = 0; live(busy) } } }
+async function checkNet(){       // navigator.onLine misses Wi-Fi without internet, so ask the server too
+  if (!navigator.onLine) return setOffline(true);
+  try { const r = await fetch("moonstone.json", { cache: "no-cache" }); setOffline(r.headers.get("x-saved") === "offline") } catch { setOffline(true) }
+}
+addEventListener("offline", () => setOffline(true)); addEventListener("online", checkNet);
+const sw = navigator.serviceWorker, saveMaps = () => sw?.ready.then(r => r.active.postMessage("save"));
+if (sw) {
+  sw.addEventListener("message", e => { if (!e.data?.saved || saved) return; saved = true; panel();
+    if (!store.get("saved")) { store.set("saved", "1"); savedNote = true; netText(); setTimeout(() => { savedNote = false; netText() }, 10000) } });
+  const start = () => { sw.register("sw.js", { updateViaCache: "none" }).then(r => navigator.onLine && r.active && r.update()).catch(e => console.warn("Offline support is off:", e)); saveMaps() };
+  document.readyState === "complete" ? start() : addEventListener("load", start);
+  sw.addEventListener("controllerchange", saveMaps);      // a new version has its own maps to save
 }
 
 $("tabs").onclick = e => { const k = e.target.dataset.k; if (k) { tab = k; $("q").value = ""; panel(); $("list").scrollTop = 0 } };
@@ -313,6 +334,6 @@ function frame(now){
   gl.render(scene, cam);
 }
 panel(); requestAnimationFrame(frame);
-Promise.all([getJSON("data/index.json"), getJSON("status.json", { cache: "no-cache" }).catch(() => ({})), getJSON("moonstone.json", { cache: "no-cache" }).catch(() => null)]).then(([i, s, m]) => { index = i; snap = s; if (m) snap.moonstone = m; const has = x => x && index.some(r => r.id === x), h = location.hash.slice(1), o = store.get("resort"); load(has(h) ? h : has(o) ? o : "mount-st-louis-moonstone") }).catch(() => $("load-t").textContent = T.fail);
+Promise.all([getJSON("data/index.json"), getJSON("status.json", { cache: "no-cache" }).catch(() => ({})), getJSON("moonstone.json", { cache: "no-cache" }).catch(() => null)]).then(([i, s, m]) => { index = i; snap = s; if (m) snap.moonstone = m; useKept(); checkNet(); const has = x => x && index.some(r => r.id === x), h = location.hash.slice(1), o = store.get("resort"); load(has(h) ? h : has(o) ? o : "mount-st-louis-moonstone") }).catch(() => $("load-t").textContent = T.fail);
 }
 }

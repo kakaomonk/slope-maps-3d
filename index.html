@@ -5,6 +5,11 @@
 <title>북미 3D 슬로프맵</title>
 <meta name="claude:search" content="Interactive 3D trail maps for 238 ski resorts in the United States and Canada. Pick a resort, rotate its terrain, see which runs and lifts are open or closed where a status report exists, tap a run for length, drop and gradient, and ride down it in first person. Korean and English. Ski resort map, piste map, lift status viewer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1b2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="3D 슬로프맵">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--ink:#0d1b2e;--mute:#51606f;--line:#d9e0e6;--go:#0b7a3b;--red:#e8391a;--sky:#1a6fc9}
@@ -26,6 +31,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffb4
 #head{position:absolute;left:16px;top:16px;color:#fff;pointer-events:none;max-width:min(78%,440px);background:#0d1b2e;border-radius:10px;padding:10px 14px 11px}
 #head h1{margin:0;font-size:clamp(18px,2.4vw,28px);line-height:1.1;font-weight:700}
 #head p{margin:6px 0 0;font-size:14px;font-weight:500}
+#net{color:#ffd000}
 #here{border-top:1px solid #3b4a5e;padding-top:6px;white-space:pre-line}
 #tools{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;right:16px;pointer-events:none}
 #tools button,#hud button{background:#fff;min-height:44px;padding:0 14px;border-radius:8px;font-weight:600;font-size:14px;pointer-events:auto}
@@ -45,7 +51,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffb4
 </style>
 <div id="app">
 <section id="stage">
-  <div id="head"><h1 id="name">3D 슬로프맵</h1><p id="stamp"></p><p id="here" role="status" hidden></p></div>
+  <div id="head"><h1 id="name">3D 슬로프맵</h1><p id="net" role="status" hidden></p><p id="stamp"></p><p id="here" role="status" hidden></p></div>
   <div id="tags"></div>
   <div id="load"><span id="load-t">산을 만드는 중… / Building the mountain…</span></div>
   <div id="tools">
