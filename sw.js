@@ -1,5 +1,5 @@
 // Offline support. Raise VERSION whenever a file listed in SHELL or anything in data/ changes (see CLAUDE.md).
-const VERSION = 2;
+const VERSION = 3;
 const PREFIX = "slope-maps-3d-", CACHE = PREFIX + "v" + VERSION, LIVE = PREFIX + "status";   // LIVE outlives versions
 const SLOW = 4000;             // ms to wait on a weak signal before using the saved copy
 const FONTS = "https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap";

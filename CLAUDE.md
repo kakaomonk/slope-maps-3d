@@ -19,7 +19,8 @@ https://kakaomonk.github.io/slope-maps-3d/ (GitHub Pages, `main` branch, root).
   logic, so keep the two in sync.
 - Those bot commits don't rebuild Pages, so `app.js` reads `moonstone.json` from
   raw.githubusercontent.com. This only works on the github.io address.
-- GPS stays on the device. Never send or store it.
+- GPS never leaves the device. Position is stored only when the user presses Record: the
+  track goes to localStorage (`tracks`, and `rec` while recording). Never send or upload it.
 - Run locally with: `python -m http.server 8000`
 - Test at phone width (390px) as well as desktop.
 

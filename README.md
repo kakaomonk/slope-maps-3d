@@ -48,8 +48,8 @@ It runs hourly from about 7 am to 10 pm Toronto time, November to April. From 4 
 
 ## Privacy / 개인정보
 
-Your position is used only in your browser. The page does not store or send it.
-위치는 브라우저 안에서만 쓰이고, 저장하거나 전송하지 않습니다.
+Your position is used only in your browser and is never sent. It is stored only if you press **Record**: the track is kept on your device, and you can delete it under **My tracks**. Recording works while the page is open and the screen is on.
+위치는 브라우저 안에서만 쓰이고 전송하지 않습니다. **기록 시작**을 눌렀을 때만 지나간 길을 이 기기에 저장하며, **내 기록**에서 지울 수 있습니다. 페이지가 열려 있고 화면이 켜져 있는 동안에만 기록됩니다.
 
 ## Credits
 

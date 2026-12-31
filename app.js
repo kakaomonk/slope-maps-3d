@@ -6,8 +6,8 @@ const framed = (() => { try { return self !== top } catch { return true } })(); 
 const FEED = "https://raw.githubusercontent.com/jacobschulman/ski-run-scraper/main/data/";
 
 const TXT = {
-  ko: { title:"북미 3D 슬로프맵", runs:"슬로프", lifts:"리프트", s1:"오픈", s2:"일부 오픈", s0:"닫힘", l1:"운행", l2:"일부 운행", l0:"멈춤", l3:"오늘 예정", l4:"대기", sn:"현황 없음", home:"전체 보기", only:"열린 곳만", names:"이름표", ex:"높이", len:"길이", drop:"표고차", avg:"평균 경사", max:"최대 경사", ride:"이 슬로프 내려가 보기", lift:"이 리프트 타고 올라가기", stop:"그만", seats:n=>n+"인승", type:{ c:"체어리프트", g:"곤돌라", f:"푸니쿨라", m:"무빙워크", d:"표면 리프트" }, of:(a,b)=>`<b>${a}</b>/ ${b} 열림`, total:n=>`<b>${n}</b>개`, base:"적설", asof:"현황 기준", old:"오래된 현황입니다. 공식 페이지를 확인하세요", none:"오픈 현황 없음, 지도만 표시", load:"산을 만드는 중…", fail:"지도를 불러오지 못했습니다. 다시 시도해 주세요", d:["난이도 없음","초급","중급","상급","파크","최상급"], ground:"지면 고도", findr:"슬로프 이름 검색", findl:"리프트 이름 검색", findm:"리조트나 주 이름 검색", nohit:"찾는 이름이 없습니다", live:"현황 있음", rl:(r,l)=>`슬로프 ${r} · 리프트 ${l}`, near:"가까운 순", src:"현황", geo:"지도 © OpenStreetMap 기여자(ODbL), OpenSkiMap·OpenSkiStats 가공.", terr:"지형은 슬로프와 리프트 고도로 추정했고, 나무와 슬로프 폭은 근사치", me:"내 위치", wait:"위치 찾는 중…", deny:"위치 권한이 꺼져 있습니다. 브라우저 설정에서 이 사이트의 위치를 허용하세요", nofix:"위치를 찾지 못했습니다. 하늘이 트인 곳에서 다시 시도하세요", https:"위치는 HTTPS 주소에서만 쓸 수 있습니다", far:k=>`여기까지 직선 ${k} km`, off:"슬로프 밖", or:" 또는 ", elev:"고도", acc:"오차", nl:(n,d)=>`가까운 운행 리프트: ${n} 탑승장 ${d} m`, offline:"오프라인", saved:"모든 지도를 저장했습니다. 인터넷 없이도 열립니다" },
-  en: { title:"North America 3D slope maps", runs:"Runs", lifts:"Lifts", s1:"Open", s2:"Partly open", s0:"Closed", l1:"Running", l2:"Partly running", l0:"Stopped", l3:"Later today", l4:"On hold", sn:"No status", home:"Whole hill", only:"Open only", names:"Names", ex:"Height", len:"Length", drop:"Drop", avg:"Avg grade", max:"Max grade", ride:"Ride down this run", lift:"Ride up this lift", stop:"Stop", seats:n=>n+"-seat", type:{ c:"Chairlift", g:"Gondola", f:"Funicular", m:"Carpet", d:"Surface lift" }, of:(a,b)=>`<b>${a}</b>of ${b} open`, total:n=>`<b>${n}</b>`, base:"Base", asof:"Status as of", old:"This status is old. Check the resort page", none:"No status report, map only", load:"Building the mountain…", fail:"Could not load the map. Please try again", d:["Unrated","Easy","More difficult","Most difficult","Park","Expert only"], ground:"Elevation", findr:"Search runs", findl:"Search lifts", findm:"Search resorts, states, provinces", nohit:"Nothing by that name", live:"Has status", rl:(r,l)=>`${r} runs · ${l} lifts`, near:"Nearest first", src:"Status", geo:"Map © OpenStreetMap contributors (ODbL), via OpenSkiMap and OpenSkiStats.", terr:"Terrain is estimated from run and lift elevations. Trees and run widths are approximate", me:"My location", wait:"Finding you…", deny:"Location is blocked. Allow it for this site in your browser settings", nofix:"No location fix. Try again under open sky", https:"Location only works on an HTTPS address", far:k=>`${k} km from you in a straight line`, off:"Off the runs", or:" or ", elev:"Elevation", acc:"accuracy", nl:(n,d)=>`Nearest running lift: ${n}, ${d} m to boarding`, offline:"Offline", saved:"All maps are saved and open without internet" }
+  ko: { title:"북미 3D 슬로프맵", runs:"슬로프", lifts:"리프트", s1:"오픈", s2:"일부 오픈", s0:"닫힘", l1:"운행", l2:"일부 운행", l0:"멈춤", l3:"오늘 예정", l4:"대기", sn:"현황 없음", home:"전체 보기", only:"열린 곳만", names:"이름표", ex:"높이", len:"길이", drop:"표고차", avg:"평균 경사", max:"최대 경사", ride:"이 슬로프 내려가 보기", lift:"이 리프트 타고 올라가기", stop:"그만", seats:n=>n+"인승", type:{ c:"체어리프트", g:"곤돌라", f:"푸니쿨라", m:"무빙워크", d:"표면 리프트" }, of:(a,b)=>`<b>${a}</b>/ ${b} 열림`, total:n=>`<b>${n}</b>개`, base:"적설", asof:"현황 기준", old:"오래된 현황입니다. 공식 페이지를 확인하세요", none:"오픈 현황 없음, 지도만 표시", load:"산을 만드는 중…", fail:"지도를 불러오지 못했습니다. 다시 시도해 주세요", d:["난이도 없음","초급","중급","상급","파크","최상급"], ground:"지면 고도", findr:"슬로프 이름 검색", findl:"리프트 이름 검색", findm:"리조트나 주 이름 검색", nohit:"찾는 이름이 없습니다", live:"현황 있음", rl:(r,l)=>`슬로프 ${r} · 리프트 ${l}`, near:"가까운 순", src:"현황", geo:"지도 © OpenStreetMap 기여자(ODbL), OpenSkiMap·OpenSkiStats 가공.", terr:"지형은 슬로프와 리프트 고도로 추정했고, 나무와 슬로프 폭은 근사치", me:"내 위치", wait:"위치 찾는 중…", deny:"위치 권한이 꺼져 있습니다. 브라우저 설정에서 이 사이트의 위치를 허용하세요", nofix:"위치를 찾지 못했습니다. 하늘이 트인 곳에서 다시 시도하세요", https:"위치는 HTTPS 주소에서만 쓸 수 있습니다", far:k=>`여기까지 직선 ${k} km`, off:"슬로프 밖", or:" 또는 ", elev:"고도", acc:"오차", nl:(n,d)=>`가까운 운행 리프트: ${n} 탑승장 ${d} m`, offline:"오프라인", saved:"모든 지도를 저장했습니다. 인터넷 없이도 열립니다", log:"내 기록", rec:"기록 시작", recend:"기록 끝내기", recon:"기록 중", keep:"기록하는 동안 이 화면을 켜 두세요", down:"내리막", dist:"이동", top:"최고", min:"분", nlog:n=>`<b>${n}</b>번 기록`, nolog:"아직 기록이 없습니다. 지도의 '기록 시작'을 누르면 지나간 길이 남습니다", priv:"위치와 기록은 이 기기에만 저장되고 전송되지 않습니다", out:"리조트 밖", del:"기록 삭제", delq:"이 기록을 삭제할까요? 되돌릴 수 없습니다", short:"움직임이 없어 저장하지 않았습니다", full:"저장 공간이 부족해 기록을 저장하지 못했습니다" },
+  en: { title:"North America 3D slope maps", runs:"Runs", lifts:"Lifts", s1:"Open", s2:"Partly open", s0:"Closed", l1:"Running", l2:"Partly running", l0:"Stopped", l3:"Later today", l4:"On hold", sn:"No status", home:"Whole hill", only:"Open only", names:"Names", ex:"Height", len:"Length", drop:"Drop", avg:"Avg grade", max:"Max grade", ride:"Ride down this run", lift:"Ride up this lift", stop:"Stop", seats:n=>n+"-seat", type:{ c:"Chairlift", g:"Gondola", f:"Funicular", m:"Carpet", d:"Surface lift" }, of:(a,b)=>`<b>${a}</b>of ${b} open`, total:n=>`<b>${n}</b>`, base:"Base", asof:"Status as of", old:"This status is old. Check the resort page", none:"No status report, map only", load:"Building the mountain…", fail:"Could not load the map. Please try again", d:["Unrated","Easy","More difficult","Most difficult","Park","Expert only"], ground:"Elevation", findr:"Search runs", findl:"Search lifts", findm:"Search resorts, states, provinces", nohit:"Nothing by that name", live:"Has status", rl:(r,l)=>`${r} runs · ${l} lifts`, near:"Nearest first", src:"Status", geo:"Map © OpenStreetMap contributors (ODbL), via OpenSkiMap and OpenSkiStats.", terr:"Terrain is estimated from run and lift elevations. Trees and run widths are approximate", me:"My location", wait:"Finding you…", deny:"Location is blocked. Allow it for this site in your browser settings", nofix:"No location fix. Try again under open sky", https:"Location only works on an HTTPS address", far:k=>`${k} km from you in a straight line`, off:"Off the runs", or:" or ", elev:"Elevation", acc:"accuracy", nl:(n,d)=>`Nearest running lift: ${n}, ${d} m to boarding`, offline:"Offline", saved:"All maps are saved and open without internet", log:"My tracks", rec:"Record", recend:"Stop recording", recon:"Recording", keep:"Keep this screen on while recording", down:"descent", dist:"moved", top:"top", min:"min", nlog:n=>`<b>${n}</b>recorded`, nolog:"No tracks yet. Press Record on the map to keep the way you went", priv:"Your location and tracks stay on this device and are never sent", out:"Outside a resort", del:"Delete track", delq:"Delete this track? This cannot be undone", short:"You did not move, so nothing was saved", full:"Not enough storage, the track could not be saved" }
 };
 let lang = store.get("lang") === "en" ? "en" : "ko", T = TXT[lang];
 let index = [], snap = {}, cur = null, status = null, tab = "runs", finding = false, onlyOpen = false, names = true, ex = 1.5, sel = null, ride = null, fly = null, items = [], busy = 0;
@@ -130,7 +130,7 @@ function build(){
     movers.push({ ch, N, rope: o.rope, n, off, dir, on: isOpen(o), v: 5 / o.L });
   });
   if (bars.length) { const m = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 5), new THREE.MeshLambertMaterial(), bars.length); m.frustumCulled = false; bars.forEach((b, i) => { m.setMatrixAt(i, b[0]); m.setColorAt(i, col.set(b[1])) }); world.add(m) }
-  moveChairs(0); M.quaternion.identity();
+  moveChairs(0); M.quaternion.identity(); drawTrack();
 }
 const tmp = new THREE.Object3D();
 function moveChairs(t){
@@ -195,17 +195,65 @@ function hereText(){
   const lift = items.filter(o => o.air && isOpen(o)).map(o => [Math.hypot(o.p[0][0] - f.x, o.p[0][1] - f.z), o]).sort((a, b) => a[0] - b[0])[0];
   el.textContent = `${on.join(T.or) || T.off} · ${T.elev} ${num(elev(f.x, f.z))} m · ${T.acc} ±${num(f.acc)} m` + (lift ? "\n" + T.nl(title(lift[1]), num(lift[0])) : "");
 }
-function meOff(err = ""){ if (me.watch != null) navigator.geolocation.clearWatch(me.watch); me.watch = me.fix = null; me.err = err; placeMe(); panel() }
+function meOff(err = ""){ if (me.watch != null) navigator.geolocation.clearWatch(me.watch); me.watch = me.fix = null; me.err = err; placeMe(); if (rec) stopRec(); panel() }
 const lookMe = () => go(V(me.fix.x + 330, Y(me.fix.x, me.fix.z) + 260, me.fix.z + 110), V(me.fix.x, Y(me.fix.x, me.fix.z) + 75, me.fix.z));
 $("b-me").hidden = framed;
-$("b-me").onclick = () => {
-  if (me.watch != null) return meOff(); if (!isSecureContext || !navigator.geolocation) return meOff("https"); me.err = "";
-  me.watch = navigator.geolocation.watchPosition(async p => { const first = !me.fix; me.err = ""; me.fix = { ll: [p.coords.latitude, p.coords.longitude], acc: p.coords.accuracy }; placeMe();
+$("b-me").onclick = () => me.watch != null ? meOff() : meOn();
+function meOn(){
+  if (!isSecureContext || !navigator.geolocation) return meOff("https"); me.err = "";
+  me.watch = navigator.geolocation.watchPosition(async p => { const first = !me.fix; me.err = ""; me.fix = { ll: [p.coords.latitude, p.coords.longitude], acc: p.coords.accuracy }; placeMe(); addPoint(p);
     if (first && !me.fix.on && !ride) { const n = index.map(r => [km(me.fix.ll, r.ll), r]).sort((a, b) => a[0] - b[0])[0]; if (n && n[0] < 7 && n[1].id !== cur?.id) await load(n[1].id) }   // standing at another resort: open it
     placeMe(); hereText(); if (first && me.fix?.on && !ride) lookMe(); if (first && finding) panel() },
     e => { if (e.code === 1) meOff("deny"); else { me.err = "nofix"; me.fix = null; placeMe(); hereText() } }, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
   panel();
-};
+}
+
+/* ---------- recording my track (kept in localStorage on this device only, never sent) ---------- */
+// A track is { id, n, t, end, p: [lat, lon, seconds from t, ...], len, down, top }. Lengths in m, speed in km/h.
+let rec = null, openT = null, trail = null, lock = null, recNote = "", tracks = []; try { tracks = JSON.parse(store.get("tracks")) || [] } catch {}
+const keepTracks = () => { try { localStorage.setItem("tracks", JSON.stringify(tracks)); return true } catch { return false } };
+const pts = t => { const o = []; for (let i = 0; i < t.p.length; i += 3) o.push([t.p[i], t.p[i + 1], t.p[i + 2]]); return o };
+const gap = (a, b) => b[2] - a[2] > 60 && km(a, b) > .15;       // the phone slept: the way between is unknown, so it is neither drawn nor counted
+const xz = q => [(q[1] - cur.ll[1]) * cur.k[0], -(q[0] - cur.ll[0]) * cur.k[1]], onMap = ([x, z]) => Math.abs(x) < W / 2 && Math.abs(z) < D / 2;
+function measure(t){
+  const l = pts(t), here = cur?.id === t.id; let len = 0, down = 0, top = 0, ref = null, w = 0;
+  l.forEach((q, i) => { const a = l[i - 1], cut = a && gap(a, q); if (a && !cut) len += km(a, q) * 1000; if (cut) { ref = null; w = i }
+    while (w < i - 1 && q[2] - l[w + 1][2] >= 5) w++; if (q[2] - l[w][2] >= 5 && q[2] - l[w][2] < 30) top = Math.max(top, km(l[w], q) / (q[2] - l[w][2]) * 3600);
+    if (here) { const s = xz(q); if (!onMap(s)) return; const h = elev(...s); if (ref === null || h > ref) ref = h; else if (ref - h > 4) { down += ref - h; ref = h } } });
+  t.len = Math.round(len); t.top = Math.round(top); if (here) t.down = Math.round(down);
+}
+const trackText = t => `${Math.round((t.end - t.t) / 6e4)} ${T.min} · ${T.dist} ${(t.len / 1000).toFixed(1)} km` + (t.down ? ` · ${T.down} ${num(t.down)} m` : "") + (t.top ? ` · ${T.top} ${t.top} km/h` : "");
+function recText(){ $("rec").hidden = !rec && !recNote; $("rec").textContent = rec ? `${T.recon} · ${trackText({ ...rec, end: Date.now() })}\n${T.keep}` : recNote ? T[recNote] : ""; $("b-rec").textContent = rec ? T.recend : T.rec; $("b-rec").setAttribute("aria-pressed", !!rec) }
+setInterval(() => rec && recText(), 10000);
+const note = k => { recNote = k; recText(); setTimeout(() => { recNote = ""; recText() }, 7000) };
+async function awake(){ if (rec && !document.hidden) try { lock = await navigator.wakeLock.request("screen"); if (!rec) lock.release() } catch {} }
+document.addEventListener("visibilitychange", () => { if (document.hidden) saveRec(); else awake() }); addEventListener("pagehide", () => saveRec());
+let recAt = 0; function saveRec(){ if (rec) { store.set("rec", JSON.stringify(rec)); recAt = Date.now() } }     // survives a reload or a closed tab
+function startRec(){ if (rec) return; rec = { id: null, n: "", t: Date.now(), end: Date.now(), p: [], len: 0, down: 0, top: 0 }; openT = null; recNote = ""; if (me.watch == null) meOn(); if (me.watch == null) rec = null; awake(); drawTrack(); panel() }
+function addPoint(g){
+  const f = me.fix; if (!rec || f.acc > 35) return; if (!rec.id && f.on) { rec.id = cur.id; rec.n = cur.n }
+  const s = Math.round((g.timestamp - rec.t) / 1000), n = rec.p.length, last = n ? rec.p.slice(n - 3) : null, d = last ? km(last, f.ll) * 1000 : 0; if (s < 0) return;
+  if (last && (s <= last[2] || d < Math.max(5, f.acc * .4) || d / (s - last[2]) > 45)) return;     // standing still, or a jump no skier makes
+  rec.p.push(+f.ll[0].toFixed(5), +f.ll[1].toFixed(5), s); rec.end = g.timestamp; measure(rec); if (Date.now() - recAt > 10000) saveRec(); drawTrack(); recText();
+}
+function file(t){ if (t.p.length < 6) return "short"; measure(t); tracks.unshift(t); if (keepTracks()) return ""; tracks.shift(); return "full" }
+function stopRec(){
+  const t = rec; saveRec(); rec = null; lock?.release?.().catch(() => {}); lock = null; const bad = file(t); if (bad !== "full") try { localStorage.removeItem("rec") } catch {}
+  if (bad) { if (!me.err) note(bad) } else { openT = t; tab = "log"; finding = false; if (sel) pick(null); navigator.storage?.persist?.() } drawTrack(); panel();
+}
+$("b-rec").hidden = framed; $("b-rec").onclick = () => rec ? stopRec() : startRec();
+function resumeRec(){ let t; try { t = JSON.parse(store.get("rec")) } catch {} if (!t?.p) return; if (Date.now() - t.end < 9e5) { rec = t; meOn(); if (me.watch == null) stopRec(); awake() } else if (file(t) !== "full") try { localStorage.removeItem("rec") } catch {} }
+function drawTrack(){
+  if (trail) { drop(trail); trail = null } const t = rec || openT; if (!t || !cur || t.id !== cur.id) return;
+  const l = pts(t), v = [], w = 4.5 * Math.min(K, 2.2);
+  for (let i = 1; i < l.length; i++) { if (gap(l[i - 1], l[i])) continue; const a = xz(l[i - 1]), b = xz(l[i]), L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = Math.ceil(L / 12), ux = -(b[1] - a[1]) / L * w, uz = (b[0] - a[0]) / L * w; if (!onMap(a) || !onMap(b)) continue;
+    for (let j = 0; j < n; j++) { const c = [0, 1].map(k => { const f = (j + k) / n, x = a[0] + (b[0] - a[0]) * f, z = a[1] + (b[1] - a[1]) * f, y = Y(x, z) + 3; return [[x + ux, y, z + uz], [x - ux, y, z - uz]] }); v.push(...c[0][0], ...c[0][1], ...c[1][0], ...c[1][0], ...c[0][1], ...c[1][1]) } }
+  if (!v.length) return; const e = new THREE.BufferGeometry(); e.setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
+  trail = new THREE.Mesh(e, new THREE.MeshBasicMaterial({ color: "#ff7a1a", side: 2, transparent: true, opacity: .92, depthTest: false, fog: false })); trail.renderOrder = 9; trail.frustumCulled = false; scene.add(trail);
+}
+function listTracks(){ return tracks.map((t, i) => `<div class="tr${t === openT ? " on" : ""}"><button data-t="${i}"><span>${esc(t.n || T.out)}<small>${new Date(t.t).toLocaleString(lang === "ko" ? "ko-KR" : "en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</small><small>${trackText(t)}</small></span></button><button data-x="${i}" aria-label="${T.del}">×</button></div>`).join("") + `<p>${tracks.length ? "" : T.nolog + ". "}${T.priv}</p>` }
+async function openTrack(t){ openT = t; if (t.id && t.id !== cur?.id) { await load(t.id, true); measure(t); keepTracks() } drawTrack(); panel(); if (t.id && t.id === cur?.id) home() }
+function dropTrack(t){ if (!confirm(T.delq)) return; tracks = tracks.filter(x => x !== t); keepTracks(); if (openT === t) openT = null; drawTrack(); panel() }
 
 /* ---------- panel ---------- */
 const num = n => Math.round(n).toLocaleString();
@@ -227,13 +275,14 @@ function panel(){
   T = TXT[lang]; document.documentElement.lang = lang; $("lang").textContent = lang === "ko" ? "English" : "한국어"; const nm = cur ? cur.n : T.title;
   $("panel").style.setProperty("--tint", cur ? tint(cur.r) : "");
   $("name").textContent = nm; $("r-name").textContent = nm; $("b-resort").setAttribute("aria-expanded", finding); $("panel").classList.toggle("find", finding);
-  $("tabs").hidden = $("sum").hidden = finding; $("q").placeholder = finding ? T.findm : tab === "runs" ? T.findr : T.findl;
-  $("tabs").innerHTML = ["runs", "lifts"].map(k => `<button role="tab" data-k="${k}" aria-selected="${k === tab}">${T[k]}</button>`).join("");
+  $("tabs").hidden = $("sum").hidden = finding; $("q").hidden = !finding && tab === "log"; recText(); $("q").placeholder = finding ? T.findm : tab === "runs" ? T.findr : T.findl;
+  $("tabs").innerHTML = ["runs", "lifts", ...(framed ? [] : ["log"])].map(k => `<button role="tab" data-k="${k}" aria-selected="${k === tab}">${T[k]}</button>`).join("");
   const all = items.filter(o => o.kind === tab && (o.name || tab === "lifts")), known = all.filter(o => o.st !== null), q = $("q").value.trim();
   // Totals come from the resort's own list, which can hold more names than the map does.
-  const tot = status && (status.tot?.[tab] || [status[tab].filter(x => x[1] === 1).length, status[tab].length]);
-  $("sum").innerHTML = status ? T.of(...tot) + (status.base ? ` &nbsp; ${T.base} ${esc(status.base)}` : "") + `<i><u style="width:${tot[1] ? tot[0] / tot[1] * 100 : 0}%"></u></i>` : T.total(all.length) + T.none;
+  const log = tab === "log", tot = status && !log && (status.tot?.[tab] || [status[tab].filter(x => x[1] === 1).length, status[tab].length]);
+  $("sum").innerHTML = log ? T.nlog(tracks.length) : status ? T.of(...tot) + (status.base ? ` &nbsp; ${T.base} ${esc(status.base)}` : "") + `<i><u style="width:${tot[1] ? tot[0] / tot[1] * 100 : 0}%"></u></i>` : T.total(all.length) + T.none;
   if (finding) $("list").innerHTML = listResorts(q) || `<p>${T.nohit}</p>`;
+  else if (log) $("list").innerHTML = listTracks();
   else { const ord = { 1: 0, 2: 0, 3: 1, 4: 1, 0: 2 }, L = all.filter(o => (!q || fold(title(o)).includes(fold(q))) && (!onlyOpen || !status || isOpen(o))).sort((a, b) => (ord[a.st] ?? 3) - (ord[b.st] ?? 3) || (a.d || 0) - (b.d || 0) || title(a).localeCompare(title(b), undefined, { numeric: true }));
     $("list").innerHTML = L.map(o => `<button data-id="${o.id}" class="${cls(o)}${o === sel ? " on" : ""}">${icon(o)}<span>${esc(title(o))}</span>${status ? `<em>${word(o)}</em>` : `<em style="color:var(--mute)">${num(o.len)} m</em>`}</button>`).join("") || `<p>${T.nohit}</p>` }
   $("b-me").textContent = T.me; $("b-me").setAttribute("aria-pressed", me.watch != null); hereText();
@@ -251,14 +300,14 @@ function card(){
   const l = o.e.map((e, i) => `${X(o.s[i]).toFixed(1)},${Z(e).toFixed(1)}`).join(" "), n = o.e.length - 1;
   s.innerHTML = `<polygon points="${pad},${h} ${l} ${w - pad},${h}" fill="#fff"/><polyline points="${l}" fill="none" stroke="${color(o)}" stroke-width="3"/><text x="${pad - 6}" y="${Math.min(h - 3, Z(o.e[0]) + 5)}" text-anchor="end" font-size="13" fill="#5d5873">${num(o.e[0])} m</text><text x="${w - pad + 6}" y="${Math.min(h - 3, Z(o.e[n]) + 5)}" font-size="13" fill="#5d5873">${num(o.e[n])} m</text>`;
 }
-function pick(o){ const was = sel; sel = o; if (o) { tab = o.kind; finding = false } paint(); if (was?.kind === "lifts" || o?.kind === "lifts") build(); panel(); styleTags(); if (o) focus(o); $("list").querySelector(".on")?.scrollIntoView({ block: "nearest" }) }
+function pick(o){ const was = sel; sel = o; if (o) { tab = o.kind; finding = false; if (openT) { openT = null; drawTrack() } } paint(); if (was?.kind === "lifts" || o?.kind === "lifts") build(); panel(); styleTags(); if (o) focus(o); $("list").querySelector(".on")?.scrollIntoView({ block: "nearest" }) }
 
 /* ---------- loading a resort ---------- */
 const wait = () => new Promise(r => setTimeout(r, 30));
-async function load(id){
+async function load(id, track){
   const r = index.find(x => x.id === id); if (!r) return; const job = ++busy; $("load").hidden = false; $("load-t").textContent = T.load; if (ride) stopRide(false);
   try { packs[r.f] = packs[r.f] || getJSON("data/" + r.f); const list = await packs[r.f]; if (job !== busy) return; await wait();
-    cur = list.find(x => x.id === id); sel = null; finding = false; onlyOpen = false; $("q").value = "";
+    cur = list.find(x => x.id === id); sel = null; finding = false; onlyOpen = false; if (!track) { openT = null; if (tab === "log") tab = "runs" } $("q").value = "";
     const s = snap[cur.feed]; status = s && Date.now() - Date.parse(s.t) < 4 * 864e5 ? s : null; ex = cur.v < 350 ? 1.5 : 1;
     setTerrain(); setItems(); applyStatus(); setTrees();
     S = Math.min(gl.capabilities.maxTextureSize, SP < 3000 ? 2048 : 3072) / SP; cv.width = Math.round(W * S); cv.height = Math.round(D * S); tex?.dispose(); tex = new THREE.CanvasTexture(cv); tex.anisotropy = gl.capabilities.getMaxAnisotropy();
@@ -301,8 +350,8 @@ if (sw) {
   sw.addEventListener("controllerchange", saveMaps);      // a new version has its own maps to save
 }
 
-$("tabs").onclick = e => { const k = e.target.dataset.k; if (k) { tab = k; $("q").value = ""; panel(); $("list").scrollTop = 0 } };
-$("list").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.r) load(b.dataset.r); else pick(items[+b.dataset.id]) };
+$("tabs").onclick = e => { const k = e.target.dataset.k; if (k) { tab = k; if (openT && k !== "log") { openT = null; drawTrack() } $("q").value = ""; panel(); $("list").scrollTop = 0 } };
+$("list").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.t) openTrack(tracks[+b.dataset.t]); else if (b.dataset.x) dropTrack(tracks[+b.dataset.x]); else if (b.dataset.r) load(b.dataset.r); else pick(items[+b.dataset.id]) };
 $("b-resort").onclick = () => { finding = !finding; $("q").value = ""; panel(); if (finding) $("list").querySelector(".on")?.scrollIntoView({ block: "center" }); else $("list").scrollTop = 0 };
 $("q").oninput = () => { panel(); $("list").scrollTop = 0 };
 $("lang").onclick = () => { lang = lang === "ko" ? "en" : "ko"; store.set("lang", lang); panel() };
@@ -337,6 +386,6 @@ function frame(now){
   gl.render(scene, cam);
 }
 panel(); requestAnimationFrame(frame);
-Promise.all([getJSON("data/index.json"), getJSON("status.json", { cache: "no-cache" }).catch(() => ({})), getJSON("moonstone.json", { cache: "no-cache" }).catch(() => null)]).then(([i, s, m]) => { index = i; snap = s; if (m) snap.moonstone = m; useKept(); checkNet(); const has = x => x && index.some(r => r.id === x), h = location.hash.slice(1), o = store.get("resort"); load(has(h) ? h : has(o) ? o : "mount-st-louis-moonstone") }).catch(() => $("load-t").textContent = T.fail);
+Promise.all([getJSON("data/index.json"), getJSON("status.json", { cache: "no-cache" }).catch(() => ({})), getJSON("moonstone.json", { cache: "no-cache" }).catch(() => null)]).then(([i, s, m]) => { index = i; snap = s; if (m) snap.moonstone = m; useKept(); checkNet(); const has = x => x && index.some(r => r.id === x), h = location.hash.slice(1), o = store.get("resort"); load(has(h) ? h : has(o) ? o : "mount-st-louis-moonstone").then(resumeRec) }).catch(() => $("load-t").textContent = T.fail);
 }
 }

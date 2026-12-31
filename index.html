@@ -34,6 +34,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #head p{margin:0;font-size:14px;font-weight:600;background:#fff;border-radius:12px;padding:4px 11px}
 #head #net{background:var(--butter)}
 #head #here{white-space:pre-line;background:var(--mint)}
+#head #rec{white-space:pre-line;background:#ffcfa6}
+#tools #b-rec[aria-pressed=true]{background:var(--red)}
 #tools{position:absolute;left:20px;bottom:20px;display:flex;gap:7px;flex-wrap:wrap;right:20px;pointer-events:none}
 #tools button,#hud button{background:#fff;min-height:44px;padding:0 16px;border-radius:22px;font-weight:600;font-size:14px;pointer-events:auto}
 #tools button:hover{background:var(--butter)}
@@ -52,11 +54,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 <div id="app">
 <section id="stage">
-  <div id="head"><h1 id="name">3D 슬로프맵</h1><p id="net" role="status" hidden></p><p id="stamp"></p><p id="here" role="status" hidden></p></div>
+  <div id="head"><h1 id="name">3D 슬로프맵</h1><p id="net" role="status" hidden></p><p id="stamp"></p><p id="here" role="status" hidden></p><p id="rec" hidden></p></div>
   <div id="tags"></div>
   <div id="load"><span id="load-t">산을 만드는 중… / Building the mountain…</span></div>
   <div id="tools">
-    <button id="b-me" aria-pressed="false" hidden></button><button id="b-home"></button><button id="b-open" aria-pressed="false"></button><button id="b-names" aria-pressed="true"></button><button id="b-ex"></button>
+    <button id="b-me" aria-pressed="false" hidden></button><button id="b-rec" aria-pressed="false" hidden></button><button id="b-home"></button><button id="b-open" aria-pressed="false"></button><button id="b-names" aria-pressed="true"></button><button id="b-ex"></button>
   </div>
   <div id="hud"><div><b id="h-name"></b><span id="h-num"></span><i id="h-bar"></i></div><button id="h-stop"></button></div>
 </section>
@@ -88,6 +90,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #list button{display:flex;width:100%;align-items:center;gap:11px;min-height:48px;padding:5px 20px;text-align:left}
 #list button+button{border-top:1px solid var(--line)}
 #list button:hover,#list .on{background:color-mix(in srgb,var(--tint) 45%,#fff)}
+#list .tr{display:flex;border-bottom:1px solid var(--line)}#list .tr button{border:0;background:none}#list .tr [data-x]{flex:none;width:52px;padding:0;justify-content:center;font-size:22px;color:var(--mute)}
 #list h3{margin:0;padding:18px 20px 6px;font:400 18px/1.2 var(--fat)}
 #list span{flex:1;font-weight:500;overflow-wrap:anywhere}#list em{font-style:normal;font-size:13px;font-weight:600;color:var(--go);background:var(--mint);border-radius:11px;padding:2px 9px;white-space:nowrap}
 #list .shut span{color:var(--mute)}#list .shut em,#list .none em{color:var(--mute);background:#efecf4}
