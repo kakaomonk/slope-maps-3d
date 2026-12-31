@@ -1,0 +1,231 @@
+{
+ "t": "2026-12-31T17:00:00Z",
+ "base": "30–60 cm",
+ "src": "https://www.mountstlouis.com/status/",
+ "runs": [
+  [
+   "Follow Me",
+   1
+  ],
+  [
+   "Magic Slope",
+   1
+  ],
+  [
+   "Kinder Slope",
+   1
+  ],
+  [
+   "Gentle Ben",
+   1
+  ],
+  [
+   "Sundance",
+   1
+  ],
+  [
+   "Saint",
+   0
+  ],
+  [
+   "West Arm",
+   1
+  ],
+  [
+   "Thunderball",
+   0
+  ],
+  [
+   "Upper Timberline",
+   1
+  ],
+  [
+   "Timberline",
+   0
+  ],
+  [
+   "Snowbowl",
+   1
+  ],
+  [
+   "Tiroler",
+   1
+  ],
+  [
+   "T-Bar Alley",
+   1
+  ],
+  [
+   "West Peak Run",
+   1
+  ],
+  [
+   "East Peak Run",
+   1
+  ],
+  [
+   "Stretcher",
+   1
+  ],
+  [
+   "North Peak Run",
+   1
+  ],
+  [
+   "Holiday",
+   1
+  ],
+  [
+   "Mount St. Louis Crossover",
+   1
+  ],
+  [
+   "Adventure Run",
+   1
+  ],
+  [
+   "Louis Express",
+   0
+  ],
+  [
+   "Moonstone Crossover",
+   1
+  ],
+  [
+   "Turkey Chute",
+   1
+  ],
+  [
+   "Ridge Run",
+   1
+  ],
+  [
+   "Venture Mogul",
+   0
+  ],
+  [
+   "Venture",
+   0
+  ],
+  [
+   "Easy Out",
+   0
+  ],
+  [
+   "Promenade",
+   1
+  ],
+  [
+   "Smart Alec",
+   0
+  ],
+  [
+   "Drifter",
+   0
+  ],
+  [
+   "Big Lonely",
+   0
+  ],
+  [
+   "Crescent",
+   0
+  ],
+  [
+   "Elfie's Way",
+   0
+  ],
+  [
+   "Easy Street",
+   0
+  ],
+  [
+   "Butternut Slope",
+   0
+  ],
+  [
+   "Novice Slope",
+   0
+  ],
+  [
+   "Junkyard",
+   1
+  ],
+  [
+   "SBX Course",
+   0
+  ],
+  [
+   "Outback",
+   0
+  ],
+  [
+   "Skool Yard",
+   0
+  ],
+  [
+   "Yodler Mountain",
+   1
+  ],
+  [
+   "Yodler",
+   1
+  ]
+ ],
+ "lifts": [
+  [
+   "Magic Carpet",
+   1
+  ],
+  [
+   "Gentle Ben",
+   1
+  ],
+  [
+   "Sundance",
+   1
+  ],
+  [
+   "Summit Express",
+   1
+  ],
+  [
+   "Josl Huter Express",
+   1
+  ],
+  [
+   "Adventure 8",
+   1
+  ],
+  [
+   "Promenade Express",
+   1
+  ],
+  [
+   "Elfriede Huter Express",
+   0
+  ],
+  [
+   "Butternut Carpet Lift",
+   0
+  ],
+  [
+   "Novice Carpet",
+   0
+  ],
+  [
+   "Kinder Carpet",
+   1
+  ]
+ ],
+ "tot": {
+  "runs": [
+   22,
+   37
+  ],
+  "lifts": [
+   9,
+   12
+  ]
+ }
+}

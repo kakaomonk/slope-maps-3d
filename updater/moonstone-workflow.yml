@@ -1,0 +1,29 @@
+name: Update Moonstone status
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Hourly at :17, about 7 am to 10 pm in Toronto, November to April (times here are UTC)
+    - cron: "17 0-2,12-23 * 1-4,11,12 *"
+
+permissions:
+  contents: write
+
+concurrency: moonstone
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 updater/update_moonstone.py
+      - name: Save the new status
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add moonstone.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Moonstone status"
+          git pull --rebase
+          git push
