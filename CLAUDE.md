@@ -31,7 +31,8 @@ https://kakaomonk.github.io/slope-maps-3d/ (GitHub Pages, `main` branch, root).
 - **Raise `VERSION` in `sw.js` by 1 in the same commit whenever you change `index.html`,
   `app.js`, `match.js`, `manifest.webmanifest`, anything in `icons/` or `data/`, or a CDN
   or font address.** Without it, people who have already visited keep the old files.
-  They get the new version the second time they open the site.
+  With it, open pages show a refresh button (`#fresh`) once the new version is saved, and
+  anyone who ignores it gets the new version the next time they open the site.
 - Don't raise it for `status.json`, `moonstone.json`, `updater/`, workflows, README or
   CLAUDE.md. Status files are never served from the versioned cache first.
 - CDN and font addresses appear in both `index.html` and `sw.js`. Keep them identical.

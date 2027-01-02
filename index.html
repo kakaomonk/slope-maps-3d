@@ -32,6 +32,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #head{position:absolute;left:20px;top:18px;pointer-events:none;max-width:min(80%,520px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 #head h1{margin:0 0 2px;font:400 clamp(27px,3.6vw,46px)/1.04 var(--fat);text-wrap:balance;text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff,-2px -2px #fff,3px 1px #fff,-3px 1px #fff,1px 3px #fff,-1px 3px #fff,0 6px #fff}
 #head p{margin:0;font-size:14px;font-weight:600;background:#fff;border-radius:12px;padding:4px 11px}
+#fresh{pointer-events:auto;min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);color:#fff;font-weight:600;font-size:14px}
 #head #net{background:var(--butter)}
 #head #here{white-space:pre-line;background:var(--mint)}
 #head #rec{white-space:pre-line;background:#ffcfa6}
@@ -54,7 +55,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 <div id="app">
 <section id="stage">
-  <div id="head"><h1 id="name">3D 슬로프맵</h1><p id="net" role="status" hidden></p><p id="stamp"></p><p id="here" role="status" hidden></p><p id="rec" hidden></p></div>
+  <div id="head"><h1 id="name">3D 슬로프맵</h1><button id="fresh" hidden></button><p id="net" role="status" hidden></p><p id="stamp"></p><p id="here" role="status" hidden></p><p id="rec" hidden></p></div>
   <div id="tags"></div>
   <div id="load"><span id="load-t">산을 만드는 중… / Building the mountain…</span></div>
   <div id="tools">
